@@ -6,9 +6,9 @@ import {
   jsonSchemaTransform,
 } from "fastify-type-provider-zod";
 import { fastifySwagger } from "@fastify/swagger";
-import { createCourse } from "./src/routes/courses/create-course.ts";
-import { getCourseById } from "./src/routes/courses/get-course-by-id.ts";
-import { getCourses } from "./src/routes/courses/get-courses.ts";
+import { createCourse } from "./routes/courses/create-course.ts";
+import { getCourseById } from "./routes/courses/get-course-by-id.ts";
+import { getCourses } from "./routes/courses/get-courses.ts";
 const server = fastify({
   logger: {
     transport: {
@@ -44,6 +44,4 @@ server.register(createCourse);
 server.register(getCourseById);
 server.register(getCourses);
 
-server.listen({ port: 3333 }).then(() => {
-  console.log("Server running on port 3333\nhttp://localhost:3333");
-});
+export { server };
