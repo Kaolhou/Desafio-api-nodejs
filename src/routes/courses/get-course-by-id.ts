@@ -3,6 +3,7 @@ import { db } from "../../database/client.ts";
 import { courses } from "../../database/schema.ts";
 import z from "zod";
 import { eq } from "drizzle-orm";
+import { checkRequestJWT } from "../../hooks/check-request-jwt.ts";
 
 export const getCourseById: FastifyPluginAsyncZod = async (server) => {
   server.get(
@@ -25,6 +26,9 @@ export const getCourseById: FastifyPluginAsyncZod = async (server) => {
           id: z.string(),
         }),
       },
+      preHandler:[
+        checkRequestJWT
+      ]
     },
     async (req, res) => {
       const params = req.params as { id: string };

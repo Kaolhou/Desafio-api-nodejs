@@ -3,6 +3,7 @@ import { server as app } from "../../app.ts";
 import { makeCourse } from "../../tests/factories/make-course.ts";
 import request from "supertest";
 import { randomUUID } from "node:crypto";
+import { makeAuthenticatedUser } from "../../tests/factories/make-user.ts";
 
 
 test('get courses',async()=>{
@@ -11,9 +12,12 @@ test('get courses',async()=>{
   const title = randomUUID();
 
   const course = await makeCourse(title);
+  const {token} = await makeAuthenticatedUser('manager');
+  
 
   const response = await request(app.server)
-    .get(`/courses?search=${title}`);
+    .get(`/courses?search=${title}`)
+    .set('Authorization',`Bearer ${token}`)
   
   expect(response.statusCode).toEqual(200);
   expect(response.body).toEqual({

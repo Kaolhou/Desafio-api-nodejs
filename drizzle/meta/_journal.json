@@ -43,6 +43,20 @@
       "when": 1756471438445,
       "tag": "0005_regular_outlaw_kid",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1756653510192,
+      "tag": "0006_colorful_spot",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1756658212506,
+      "tag": "0007_charming_korath",
+      "breakpoints": true
     }
   ]
 }

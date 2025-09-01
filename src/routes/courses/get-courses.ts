@@ -3,6 +3,8 @@ import { db } from "../../database/client.ts";
 import { courses, enrollments } from "../../database/schema.ts";
 import z from "zod";
 import { asc, count, eq, ilike } from "drizzle-orm";
+import { checkRequestJWT } from "../../hooks/check-request-jwt.ts";
+import { checkUserRole } from "../../hooks/check-user-role.ts";
 
 export const getCourses: FastifyPluginAsyncZod = async (server) => {
   server.get(
@@ -28,8 +30,13 @@ export const getCourses: FastifyPluginAsyncZod = async (server) => {
             ),
             total: z.number(),
           }),
+          401: z.null()
         },
       },
+      preHandler:[
+        checkRequestJWT,
+        checkUserRole('manager')
+      ]
     },
     async (req, res) => {
       const { search, orderBy, pageOffset } = req.query;

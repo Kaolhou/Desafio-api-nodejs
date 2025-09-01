@@ -9,6 +9,7 @@ import { fastifySwagger } from "@fastify/swagger";
 import { createCourse } from "./routes/courses/create-course.ts";
 import { getCourseById } from "./routes/courses/get-course-by-id.ts";
 import { getCourses } from "./routes/courses/get-courses.ts";
+import { login } from "./routes/auth/login.ts";
 const server = fastify({
   logger: {
     transport: {
@@ -43,5 +44,6 @@ server.setValidatorCompiler(validatorCompiler);
 server.register(createCourse);
 server.register(getCourseById);
 server.register(getCourses);
+server.register(login)
 
 export { server };
